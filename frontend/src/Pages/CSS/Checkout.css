@@ -1,0 +1,87 @@
+.checkout-form-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    margin-top: 50px;
+    margin-bottom: 100px;
+}
+
+.checkout-form-container h2 {
+    text-align: center;
+    font-size: 28px;
+    color: #333;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #555;
+}
+
+.card-element {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.checkout-form-container button {
+    width: 100%;
+    padding: 12px 0;
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.checkout-form-container button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.checkout-form-container button:hover:not(:disabled) {
+    background-color: #005fa3;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+}
+
+.checkout-success {
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+.checkout-success h2 {
+    color: #28a745;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.checkout-loading {
+    text-align: center;
+    margin-top: 100px;
+    font-size: 18px;
+    color: #666;
+}
+
+.checkoutend {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    height: 3px;
+    background: #c7c7c7;
+    margin: auto;
+    margin-bottom: 50px;
+}

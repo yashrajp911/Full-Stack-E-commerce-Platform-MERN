@@ -1,0 +1,164 @@
+/* PlaceOrder.css */
+
+.placeorder-wrapper {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 100px;
+}
+
+.placeorder-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #222;
+}
+
+.placeorder-list {
+    margin-bottom: 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.placeorder-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    color: #444;
+    font-size: 1rem;
+}
+
+.placeorder-total {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: right;
+    color: #111;
+}
+
+.placeorder-button {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.placeorder-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.placeorder-place-btn {
+    background-color: #007bff;
+}
+
+.placeorder-place-btn:hover {
+    background-color: #005ecb;
+}
+
+.placeorder-history-btn {
+    background-color: #28a745;
+}
+
+.placeorder-history-btn:hover {
+    background-color: #1e7e34;
+}
+
+.placeorder-message {
+    margin-top: 1rem;
+    text-align: center;
+    color: #e63946;
+    font-weight: 500;
+}
+
+/* Shipping Address Section */
+.placeorder-shipping {
+    margin-top: 2rem;
+}
+
+.placeorder-shipping h3 {
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: #222;
+}
+
+/* Saved addresses container */
+.address-list {
+    margin-left: 1.5rem;
+    margin-top: 0.5rem;
+    max-height: 160px;
+    overflow-y: auto;
+    padding-right: 6px;
+    border-left: 3px solid #007bff;
+}
+
+/* Each saved address radio container */
+.address-item {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.3;
+}
+
+.address-item label {
+    cursor: pointer;
+}
+
+/* New address form container */
+.new-address-form {
+    margin-left: 1.5rem;
+    margin-top: 0.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+}
+
+.new-address-form>div {
+    display: flex;
+    flex-direction: column;
+}
+
+.new-address-form label {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #444;
+    user-select: none;
+}
+
+.new-address-form input {
+    padding: 8px 10px;
+    font-size: 1rem;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.3s ease;
+}
+
+.new-address-form input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Make Address Line 1, Line 2, and Phone Number inputs span full width */
+.new-address-form div:nth-child(2),
+.new-address-form div:nth-child(3),
+.new-address-form div:nth-child(8) {
+    grid-column: 1 / -1;
+}
+
+/* Radio labels styling */
+label[for],
+.placeorder-shipping label {
+    cursor: pointer;
+}

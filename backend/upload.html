@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Image & Manage Products</title>
+</head>
+
+<body>
+
+    <h2>Upload Image</h2>
+    <form id="uploadForm" enctype="multipart/form-data">
+        <label for="product">Choose an image:</label>
+        <input type="file" name="product" id="product" required><br><br>
+        <button type="submit">Upload Image</button>
+    </form>
+
+    <p id="uploadResult"></p>
+    <input type="text" id="imageUrlInput" placeholder="Image URL will appear here" readonly
+        style="width: 100%;"><br><br>
+
+    <hr>
+
+    <h2>Add Product</h2>
+    <form id="productForm">
+        <input type="text" name="name" placeholder="Product Name" required><br><br>
+        <input type="text" name="category" placeholder="Category" required><br><br>
+        <input type="number" name="new_price" placeholder="New Price" required><br><br>
+        <input type="number" name="old_price" placeholder="Old Price" required><br><br>
+        <input type="text" name="image" id="productImageInput" placeholder="Image URL" required><br><br>
+        <button type="submit">Add Product</button>
+    </form>
+
+    <hr>
+
+    <h2>Delete Product</h2>
+    <form id="deleteForm">
+        <input type="number" name="id" placeholder="Enter Product ID to Delete" required><br><br>
+        <button type="submit">Delete Product</button>
+    </form>
+
+    <h2>View All Products</h2>
+    <button id="fetchAllProducts">Fetch All Products</button>
+    <div id="productsList"></div>
+
+    <h2>User Signup</h2>
+    <form id="signupForm">
+        <input type="text" name="username" placeholder="Username" required><br><br>
+        <input type="email" name="email" placeholder="Email" required><br><br>
+        <input type="password" name="password" placeholder="Password" required><br><br>
+        <button type="submit">Sign Up</button>
+    </form>
+    <p id="signupResult"></p>
+    <h2>Login</h2>
+    <form id="loginForm">
+        <input type="email" name="email" placeholder="Email" required /><br /><br />
+        <input type="password" name="password" placeholder="Password" required /><br /><br />
+        <button type="submit">Login</button>
+    </form>
+
+    <pre id="loginResult" style="background:#f0f0f0;padding:1em;border:1px solid #ccc;"></pre>
+
+    <h2>New Collections</h2>
+    <button id="fetchNewCollections">Fetch New Collections</button>
+    <div id="newCollectionsList"></div>
+
+    <h2>Popular in Women</h2>
+    <button id="fetchPopularWomen">Fetch Popular Women Products</button>
+    <div id="popularWomenList"></div>
+
+    <h2>User Profile</h2>
+    <button id="getProfileBtn">Get Profile</button>
+    <pre id="profileDisplay"></pre>
+
+    <h3>Update Profile</h3>
+    <form id="updateProfileForm">
+        <input type="text" name="name" placeholder="Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <button type="submit">Update Profile</button>
+    </form>
+
+    <h2>Addresses</h2>
+    <button id="listAddressesBtn">List Addresses</button>
+    <div id="addressesList"></div>
+
+    <h3>Add Address</h3>
+    <form id="addAddressForm">
+        <input type="text" name="fullname" placeholder="Full Name" required />
+        <input type="text" name="addressLine1" placeholder="Address Line 1" required />
+        <input type="text" name="addressLine2" placeholder="Address Line 2" />
+        <input type="text" name="city" placeholder="City" required />
+        <input type="text" name="state" placeholder="State" required />
+        <input type="text" name="postalCode" placeholder="Postal Code" required />
+        <input type="text" name="country" placeholder="Country" required />
+        <input type="text" name="phoneNumber" placeholder="Phone Number" required />
+        <button type="submit">Add Address</button>
+    </form>
+
+    <button id="fetchAllOrders">Fetch All Orders</button>
+    <div id="ordersList"></div>
+
+    <hr />
+
+    <input id="orderIdInput" placeholder="Order ID" />
+    <input id="newStatusInput" placeholder="New Status (e.g., Delivered)" />
+    <button id="updateOrderStatusBtn">Update Order Status</button>
+
+    <script>
+        // Step 1: Handle Image Upload
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            try {
+                const res = await fetch('http://localhost:4000/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('uploadResult').textContent = 'Image uploaded successfully!';
+                    document.getElementById('imageUrlInput').value = data.image_url;
+                    document.getElementById('productImageInput').value = data.image_url;
+                } else {
+                    alert("Image upload failed.");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred during image upload.");
+            }
+        });
+
+        // Step 2: Handle Product Add
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const product = Object.fromEntries(formData.entries());
+
+            try {
+                const res = await fetch('http://localhost:4000/addproduct', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(product)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert("Product added: " + data.name);
+                } else {
+                    alert("Failed to add product.");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred while adding the product.");
+            }
+        });
+
+        // Step 3: Handle Product Deletion
+        document.getElementById('deleteForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const product = Object.fromEntries(formData.entries());
+
+            try {
+                const res = await fetch('http://localhost:4000/removeproduct', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(product)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert("Product deleted: " + data.name);
+                } else {
+                    alert("Failed to delete product.");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred while deleting the product.");
+            }
+        });
+
+        //step 4: get All Products
+        document.getElementById('fetchAllProducts').addEventListener('click', async () => {
+            try {
+                const res = await fetch('http://localhost:4000/allproducts');
+                const products = await res.json();
+
+                const productsListDiv = document.getElementById('productsList');
+                productsListDiv.innerHTML = '<h3>All Products:</h3>';
+
+                products.forEach(product => {
+                    const productElement = document.createElement('div');
+                    productElement.innerHTML = `
+                    <h4>${product.name}</h4>
+                    <p>Category: ${product.category}</p>
+                    <p>Price: $${product.new_price}</p>
+                    <p><img src="${product.image}" alt="${product.name}" width="100"></p>
+                `;
+                    productsListDiv.appendChild(productElement);
+                });
+            } catch (error) {
+                console.error('Error fetching products:', error);
+            }
+        });
+
+        // Step 5: handle user signup
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const signupData = Object.fromEntries(formData.entries()); // Get form data
+
+            try {
+                const res = await fetch('http://localhost:4000/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(signupData), // Send user data to backend
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    // On success, store the JWT token (in localStorage or cookies)
+                    localStorage.setItem('userToken', data.token); // Save token in localStorage for subsequent requests
+                    document.getElementById('signupResult').textContent = 'User signed up successfully!';
+                } else {
+                    document.getElementById('signupResult').textContent = 'Signup failed: ' + data.errors;
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('signupResult').textContent = 'An error occurred during signup.';
+            }
+        });
+
+        // Step 6: Handle Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const credentials = Object.fromEntries(formData.entries());
+
+            try {
+                const res = await fetch('http://localhost:4000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(credentials),
+                });
+
+                const data = await res.json();
+
+                // Show raw JSON like in Thunder Client
+                document.getElementById('loginResult').textContent = JSON.stringify(data, null, 2);
+
+                if (data.success) {
+                    localStorage.setItem('authToken', data.token);
+                }
+            } catch (error) {
+                document.getElementById('loginResult').textContent = `Error: ${error.message}`;
+            }
+        });
+
+        //step7: Newcollections
+        document.getElementById('fetchNewCollections').addEventListener('click', async () => {
+            try {
+                const res = await fetch('http://localhost:4000/newcollections');
+                const newCollections = await res.json();
+
+                const newCollectionsListDiv = document.getElementById('newCollectionsList');
+                newCollectionsListDiv.innerHTML = '<h3>New Collections:</h3>';
+
+                newCollections.forEach(product => {
+                    const productElement = document.createElement('div');
+                    productElement.innerHTML = `
+                <h4>${product.name}</h4>
+                <p>Category: ${product.category}</p>
+                <p>Price: $${product.new_price}</p>
+                <p><img src="${product.image}" alt="${product.name}" width="100"></p>
+            `;
+                    newCollectionsListDiv.appendChild(productElement);
+                });
+            } catch (error) {
+                console.error('Error fetching new collections:', error);
+            }
+        });
+
+        // step:8 Popular in women
+        document.getElementById('fetchPopularWomen').addEventListener('click', async () => {
+            try {
+                const res = await fetch('http://localhost:4000/popularinwomen');
+                const products = await res.json();
+
+                const popularWomenListDiv = document.getElementById('popularWomenList');
+                popularWomenListDiv.innerHTML = '<h3>Popular in Women:</h3>';
+
+                products.forEach(product => {
+                    const productElement = document.createElement('div');
+                    productElement.innerHTML = `
+          <h4>${product.name}</h4>
+          <p>Category: ${product.category}</p>
+          <p>Price: $${product.new_price}</p>
+          <p><img src="${product.image}" alt="${product.name}" width="100"></p>
+        `;
+                    popularWomenListDiv.appendChild(productElement);
+                });
+            } catch (error) {
+                console.error('Error fetching popular women products:', error);
+            }
+        });
+
+        // step9: User profile
+        // Get token from localStorage after login
+        const token = localStorage.getItem('authToken');
+
+        // Helper for authorized fetch
+        function authFetch(url, options = {}) {
+            options.headers = {
+                ...options.headers,
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            };
+            return fetch(url, options);
+        }
+
+        // Get Profile
+        document.getElementById('getProfileBtn').addEventListener('click', async () => {
+            try {
+                const res = await authFetch('http://localhost:4000/api/user/profile');
+                const profile = await res.json();
+                document.getElementById('profileDisplay').textContent = JSON.stringify(profile, null, 2);
+            } catch (err) {
+                alert('Failed to fetch profile');
+            }
+        });
+
+        // Update Profile
+        document.getElementById('updateProfileForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const res = await authFetch('http://localhost:4000/api/user/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                alert(result.message || 'Profile updated');
+            } catch {
+                alert('Update failed');
+            }
+        });
+
+        // List Addresses
+        document.getElementById('listAddressesBtn').addEventListener('click', async () => {
+            try {
+                const res = await authFetch('http://localhost:4000/api/user/address');
+                const addresses = await res.json();
+
+                const container = document.getElementById('addressesList');
+                container.innerHTML = '';
+                addresses.forEach(addr => {
+                    const div = document.createElement('div');
+                    div.textContent = `${addr.fullname}, ${addr.addressLine1}, ${addr.city}, ${addr.state}, ${addr.postalCode}`;
+                    container.appendChild(div);
+                });
+            } catch {
+                alert('Failed to load addresses');
+            }
+        });
+
+        // Add Address
+        document.getElementById('addAddressForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const res = await authFetch('http://localhost:4000/api/user/address', {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                alert(result.message || 'Address added');
+            } catch {
+                alert('Failed to add address');
+            }
+        });
+
+        // Step 10 : Fetch all orders 
+        document.getElementById('fetchAllOrders').addEventListener('click', async () => {
+            try {
+                const res = await fetch('http://localhost:4000/api/orders/admin/orders'); // Update port if needed
+                if (!res.ok) throw new Error('Failed to fetch orders');
+                const orders = await res.json();
+
+                const ordersListDiv = document.getElementById('ordersList');
+                ordersListDiv.innerHTML = '<h3>All Orders:</h3>';
+
+                orders.forEach(order => {
+                    const orderElement = document.createElement('div');
+                    orderElement.style.border = '1px solid #ccc';
+                    orderElement.style.margin = '10px';
+                    orderElement.style.padding = '10px';
+
+                    orderElement.innerHTML = `
+        <p><b>Order ID:</b> ${order._id}</p>
+        <p><b>User:</b> ${order.user ? order.user.name + ' (' + order.user.email + ')' : 'Unknown'}</p>
+        <p><b>Status:</b> ${order.orderStatus || 'Pending'}</p>
+        <p><b>Total Price:</b> $${order.totalPrice}</p>
+        <p><b>Items:</b></p>
+        <ul>
+          ${order.orderItems.map(item => `<li>${item.name} x${item.quantity} - $${item.price}</li>`).join('')}
+        </ul>
+      `;
+
+                    ordersListDiv.appendChild(orderElement);
+                });
+            } catch (error) {
+                console.error('Error fetching orders:', error);
+            }
+        });
+
+        //step 11: update orders
+        document.getElementById('updateOrderStatusBtn').addEventListener('click', async () => {
+            const orderId = document.getElementById('orderIdInput').value;
+            const newStatus = document.getElementById('newStatusInput').value;
+
+            if (!orderId || !newStatus) {
+                alert('Please provide both Order ID and new Status');
+                return;
+            }
+
+            try {
+                const res = await fetch(`http://localhost:4000/api/orders/admin/order/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status: newStatus }),
+                });
+
+                if (!res.ok) throw new Error('Failed to update order status');
+
+                const result = await res.json();
+                alert('Order status updated successfully!');
+                console.log(result);
+            } catch (error) {
+                console.error('Error updating order status:', error);
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
